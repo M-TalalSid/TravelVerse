@@ -1,0 +1,514 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Apple iOS 26 liquid glassmorphism color palette */
+  --background: #fafafa;
+  --foreground: #171717;
+  --card: rgba(255, 255, 255, 0.8);
+  --card-foreground: #262626;
+  --popover: rgba(255, 255, 255, 0.95);
+  --popover-foreground: #171717;
+  --primary: #71717a;
+  --primary-foreground: #ffffff;
+  --secondary: #a1a1aa;
+  --secondary-foreground: #171717;
+  --muted: #f5f5f5;
+  --muted-foreground: #737373;
+  --accent: #881337;
+  --accent-foreground: #ffffff;
+  --destructive: #dc2626;
+  --destructive-foreground: #ffffff;
+  --border: rgba(161, 161, 170, 0.2);
+  --input: rgba(255, 255, 255, 0.9);
+  --ring: rgba(136, 19, 55, 0.3);
+  --chart-1: #71717a;
+  --chart-2: #a1a1aa;
+  --chart-3: #881337;
+  --chart-4: #525252;
+  --chart-5: #171717;
+  --radius: 1.2rem;
+  --sidebar: rgba(255, 255, 255, 0.85);
+  --sidebar-foreground: #262626;
+  --sidebar-primary: #71717a;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #881337;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: rgba(161, 161, 170, 0.2);
+  --sidebar-ring: rgba(136, 19, 55, 0.3);
+}
+
+
+
+.dark {
+  /* Enhanced dark mode with true black/grey palette */
+  --background: #0a0a0a;
+  --foreground: #fafafa;
+  --card: rgba(23, 23, 23, 0.8);
+  --card-foreground: #e5e5e5;
+  --popover: rgba(23, 23, 23, 0.95);
+  --popover-foreground: #fafafa;
+  --primary: #a1a1aa;
+  --primary-foreground: #0a0a0a;
+  --secondary: #71717a;
+  --secondary-foreground: #ffffff;
+  --muted: #171717;
+  --muted-foreground: #a1a1aa;
+  --accent: #be185d;
+  --accent-foreground: #ffffff;
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+  --border: rgba(161, 161, 170, 0.15);
+  --input: rgba(23, 23, 23, 0.9);
+  --ring: rgba(190, 24, 93, 0.4);
+  --chart-1: #a1a1aa;
+  --chart-2: #71717a;
+  --chart-3: #be185d;
+  --chart-4: #e5e5e5;
+  --chart-5: #fafafa;
+  --sidebar: rgba(23, 23, 23, 0.85);
+  --sidebar-foreground: #e5e5e5;
+  --sidebar-primary: #a1a1aa;
+  --sidebar-primary-foreground: #0a0a0a;
+  --sidebar-accent: #be185d;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: rgba(161, 161, 170, 0.15);
+  --sidebar-ring: rgba(190, 24, 93, 0.4);
+}
+
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  /* Smooth scrolling (M4) */
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    /* Enhanced readability with optimal font size and line height */
+    font-size: 16px;
+    line-height: 1.6;
+    letter-spacing: -0.011em;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    /* Enhanced liquid glassmorphism background with dynamic gradients */
+    background: radial-gradient(circle at 25% 25%, rgba(161, 161, 170, 0.08) 0%, transparent 50%),
+      radial-gradient(circle at 75% 75%, rgba(136, 19, 55, 0.06) 0%, transparent 50%),
+      radial-gradient(circle at 50% 0%, rgba(113, 113, 122, 0.04) 0%, transparent 50%),
+      linear-gradient(135deg, #fafafa 0%, #f5f5f5 25%, #e5e5e5 75%, #d4d4d8 100%);
+    background-attachment: fixed;
+    background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%;
+    animation: backgroundShift 20s ease-in-out infinite;
+  }
+
+  /* Typography — shared traits only. Components control their own sizes. */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-semibold tracking-tight;
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+
+  p {
+    @apply leading-7;
+    text-wrap: pretty;
+  }
+
+  /* Improved link accessibility */
+  a {
+    @apply transition-colors duration-200;
+    text-decoration-skip-ink: auto;
+  }
+
+  a:hover {
+    @apply text-accent;
+  }
+
+  /* Code blocks */
+  code {
+    @apply font-mono text-sm bg-muted px-1.5 py-0.5 rounded;
+  }
+
+  pre {
+    @apply font-mono text-sm bg-muted p-4 rounded-lg overflow-x-auto;
+    line-height: 1.7;
+  }
+
+  /* Blockquote */
+  blockquote {
+    @apply border-l-4 border-accent pl-4 italic text-muted-foreground my-4;
+    line-height: 1.8;
+  }
+
+  /* Tables */
+  table {
+    @apply w-full border-collapse text-sm sm:text-base;
+  }
+
+  th {
+    @apply font-semibold text-left p-3 border-b-2 border-border;
+  }
+
+  td {
+    @apply p-3 border-b border-border;
+  }
+
+  /* Custom selection color (P4) */
+  ::selection {
+    background-color: var(--accent);
+    color: var(--accent-foreground);
+  }
+
+  /* Button press micro-interaction (P3) */
+  button:active,
+  [role="button"]:active {
+    transform: scale(0.98);
+  }
+
+  /* Added smooth background animation */
+  @keyframes backgroundShift {
+    0%,
+    100% {
+      background-position: 0% 0%, 100% 100%, 50% 0%, 0% 0%;
+    }
+    50% {
+      background-position: 100% 100%, 0% 0%, 50% 100%, 100% 100%;
+    }
+  }
+
+  /* Enhanced liquid glassmorphism with true iOS 26 effects */
+  .glass {
+    backdrop-filter: blur(24px) saturate(180%) brightness(110%);
+    -webkit-backdrop-filter: blur(24px) saturate(180%) brightness(110%);
+    background: linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.9) 0%,
+      rgba(255, 255, 255, 0.8) 50%,
+      rgba(255, 255, 255, 0.85) 100%
+    );
+    border: 1px solid rgba(161, 161, 170, 0.25);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.06), 0 1px 0 rgba(255, 255, 255, 0.8) inset, 0 -1px 0
+      rgba(161, 161, 170, 0.1) inset, 0 0 0 1px rgba(255, 255, 255, 0.05);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .glass::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+    transition: left 0.6s ease-in-out;
+  }
+
+  .glass:hover::before {
+    left: 100%;
+  }
+
+  /* Enhanced hover animations with iOS 26 fluidity */
+  .glass-hover {
+    transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+    transform-origin: center;
+  }
+
+  .glass-hover:hover {
+    transform: translateY(-6px) scale(1.02);
+    box-shadow: 0 25px 80px rgba(0, 0, 0, 0.08), 0 12px 40px rgba(136, 19, 55, 0.06), 0 1px 0 rgba(255, 255, 255, 0.9)
+      inset, 0 0 0 1px rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(28px) saturate(200%) brightness(115%);
+    -webkit-backdrop-filter: blur(28px) saturate(200%) brightness(115%);
+  }
+
+  /* Added glass variants with different opacity levels */
+  .glass-subtle {
+    backdrop-filter: blur(16px) saturate(150%) brightness(105%);
+    -webkit-backdrop-filter: blur(16px) saturate(150%) brightness(105%);
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.7) 0%, rgba(255, 255, 255, 0.6) 100%);
+    border: 1px solid rgba(161, 161, 170, 0.2);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+  }
+
+  .glass-strong {
+    backdrop-filter: blur(32px) saturate(200%) brightness(120%);
+    -webkit-backdrop-filter: blur(32px) saturate(200%) brightness(120%);
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.9) 100%);
+    border: 1px solid rgba(161, 161, 170, 0.3);
+    box-shadow: 0 16px 60px rgba(0, 0, 0, 0.08), 0 2px 0 rgba(255, 255, 255, 0.9) inset;
+  }
+
+  /* Added smooth entrance animations */
+  .animate-fade-in {
+    animation: fadeIn 0.6s ease-out;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .animate-scale-in {
+    animation: scaleIn 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes slideUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes scaleIn {
+    from {
+      opacity: 0;
+      transform: scale(0.9);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  /* Shimmer skeleton loading (M3) */
+  @keyframes shimmer {
+    0% {
+      background-position: -200% 0;
+    }
+    100% {
+      background-position: 200% 0;
+    }
+  }
+
+  .skeleton {
+    background: linear-gradient(
+      90deg,
+      var(--muted) 25%,
+      color-mix(in srgb, var(--muted) 80%, var(--foreground) 20%) 50%,
+      var(--muted) 75%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.8s ease-in-out infinite;
+    border-radius: var(--radius);
+  }
+
+  /* Enhanced button animations */
+  .btn-glass {
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .btn-glass::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.3) 0%, transparent 70%);
+    transition: all 0.4s ease-out;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+  }
+
+  .btn-glass:hover::after {
+    width: 300px;
+    height: 300px;
+  }
+
+  /* Responsive spacing utilities (H4 — consistent rhythm) */
+  .container-responsive {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  .section-spacing {
+    @apply py-16 sm:py-20 md:py-24 lg:py-28;
+  }
+
+  .section-spacing-small {
+    @apply py-10 sm:py-12 md:py-16 lg:py-20;
+  }
+
+  /* Responsive grid utilities */
+  .grid-responsive-2 {
+    @apply grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 lg:gap-8;
+  }
+
+  .grid-responsive-3 {
+    @apply grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8;
+  }
+
+  .grid-responsive-4 {
+    @apply grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 lg:gap-8;
+  }
+
+  /* Improved focus states for accessibility */
+  *:focus-visible {
+    @apply outline-2 outline-offset-2 outline-ring;
+  }
+
+  /* Slim scrollbar (M5) */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar:hover {
+    width: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-primary/30 rounded-full;
+    transition: background-color 0.2s;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-primary/50;
+  }
+
+  /* Stable scrollbar gutter to prevent layout shift */
+  html {
+    scrollbar-gutter: stable;
+  }
+}
+
+/* Enhanced dark mode with true black background */
+.dark body {
+  background: radial-gradient(circle at 25% 25%, rgba(161, 161, 170, 0.06) 0%, transparent 50%),
+    radial-gradient(circle at 75% 75%, rgba(190, 24, 93, 0.08) 0%, transparent 50%),
+    radial-gradient(circle at 50% 0%, rgba(113, 113, 122, 0.04) 0%, transparent 50%),
+    linear-gradient(135deg, #0a0a0a 0%, #171717 25%, #262626 75%, #404040 100%);
+  background-attachment: fixed;
+  background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%;
+  animation: backgroundShift 20s ease-in-out infinite;
+}
+
+.dark .glass {
+  background: linear-gradient(135deg, rgba(23, 23, 23, 0.9) 0%, rgba(23, 23, 23, 0.8) 50%, rgba(23, 23, 23, 0.85) 100%);
+  border: 1px solid rgba(161, 161, 170, 0.2);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3), 0 1px 0 rgba(255, 255, 255, 0.1) inset, 0 -1px 0 rgba(161, 161, 170, 0.05)
+    inset;
+}
+
+.dark .glass-subtle {
+  background: linear-gradient(135deg, rgba(23, 23, 23, 0.7) 0%, rgba(23, 23, 23, 0.6) 100%);
+  border: 1px solid rgba(161, 161, 170, 0.15);
+}
+
+.dark .glass-strong {
+  background: linear-gradient(135deg, rgba(23, 23, 23, 0.95) 0%, rgba(23, 23, 23, 0.9) 100%);
+  border: 1px solid rgba(161, 161, 170, 0.25);
+}
+
+/* Enhanced dark mode text readability */
+.dark h1,
+.dark h2,
+.dark h3,
+.dark h4,
+.dark h5,
+.dark h6 {
+  @apply text-foreground;
+}
+
+.dark p {
+  @apply text-foreground/90;
+}
+
+/* Dark mode scrollbar */
+.dark ::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  @apply bg-primary/25 rounded-full;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  @apply bg-primary/45;
+}
+
+/* Respect user preference for reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  body,
+  .dark body {
+    animation: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

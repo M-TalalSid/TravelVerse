@@ -1,0 +1,11 @@
+import { SettingsSkeleton } from "@/components/ui/loading-skeletons"
+
+export default function Loading() {
+  return (
+    <div className="min-h-screen">
+      <div className="pt-24 pb-16 px-4 sm:px-6 lg:px-8">
+        <SettingsSkeleton />
+      </div>
+    </div>
+  )
+}
