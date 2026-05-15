@@ -55,7 +55,7 @@ export default function HomePage() {
               </Badge>
             </ScrollReveal>
             <ScrollReveal animation="fade-up" delay={100}>
-              <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-balance mb-4 sm:mb-6 bg-gradient-to-r from-primary via-secondary to-accent bg-clip-text text-transparent">
+              <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-balance mb-4 sm:mb-6 bg-gradient-to-r from-foreground via-foreground to-accent bg-clip-text text-transparent">
                 Connect With Your All-In-One Gateway For Travel Guidance, Fitness & Learning
               </h1>
             </ScrollReveal>
@@ -132,33 +132,36 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* CTA Section */}
+      {/* CTA Section (M6 enhancement) */}
       <section className="section-spacing-small">
         <div className="container-responsive">
           <div className="max-w-4xl mx-auto">
             <ScrollReveal animation="scale-in">
-              <GlassCard className="text-center glass-strong">
-                <GlassCardHeader>
-                  <GlassCardTitle className="text-2xl sm:text-3xl md:text-4xl mb-3 sm:mb-4">
-                    Ready to Find Your Community?
-                  </GlassCardTitle>
-                  <GlassCardDescription className="text-base sm:text-lg md:text-xl leading-relaxed">
-                    Join thousands of people already connecting, growing, and achieving their goals together.
-                  </GlassCardDescription>
-                </GlassCardHeader>
-                <GlassCardContent>
-                  <Button
-                    size="lg"
-                    className="text-base sm:text-lg md:text-xl px-6 sm:px-8 py-5 sm:py-6 bg-accent hover:bg-accent/90"
-                    asChild
-                  >
-                    <Link href="/dashboard">
-                      Join TravelVerse Today
-                      <ArrowRight className="w-5 h-5 ml-2" />
-                    </Link>
-                  </Button>
-                </GlassCardContent>
-              </GlassCard>
+              {/* Gradient border wrapper */}
+              <div className="relative rounded-2xl p-[1px] bg-gradient-to-r from-accent/40 via-secondary/30 to-accent/40">
+                <GlassCard className="text-center glass-strong rounded-2xl">
+                  <GlassCardHeader>
+                    <GlassCardTitle className="text-2xl sm:text-3xl md:text-4xl mb-3 sm:mb-4">
+                      Ready to Find Your Community?
+                    </GlassCardTitle>
+                    <GlassCardDescription className="text-base sm:text-lg md:text-xl leading-relaxed">
+                      Join thousands of people already connecting, growing, and achieving their goals together.
+                    </GlassCardDescription>
+                  </GlassCardHeader>
+                  <GlassCardContent>
+                    <Button
+                      size="lg"
+                      className="text-base sm:text-lg md:text-xl px-6 sm:px-8 py-5 sm:py-6 bg-accent hover:bg-accent/90 shadow-lg shadow-accent/20 hover:shadow-xl hover:shadow-accent/30 transition-all duration-300"
+                      asChild
+                    >
+                      <Link href="/dashboard">
+                        Join TravelVerse Today
+                        <ArrowRight className="w-5 h-5 ml-2" />
+                      </Link>
+                    </Button>
+                  </GlassCardContent>
+                </GlassCard>
+              </div>
             </ScrollReveal>
           </div>
         </div>
